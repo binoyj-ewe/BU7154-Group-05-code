@@ -10,7 +10,7 @@ The project examines which host, listing and review characteristics are associat
 | File | What it is |
 |---|---|
 | `Airbnb_Combined_Code.ipynb` | All of the group's code in one notebook, in run order, with saved outputs |
-| `notebooks/` | The same code as one notebook per part |
+| `1A_…` to `5_…` notebooks | The same code as one notebook per part (in this folder) |
 | `requirements.txt` | Python packages used |
 
 ## Run order, inputs and samples
@@ -28,7 +28,7 @@ Run Part 1A, then 1B. Parts 2–5 each start from the combined file and can be r
 
 ## Data
 
-- **Source:** [Inside Airbnb](https://insideairbnb.com/get-the-data/) detailed listings and reviews. Snapshots: New York, 14–15 September 2026; Bangkok, 23–26 September 2026.
+- **Source:** [Inside Airbnb](https://insideairbnb.com/get-the-data/) detailed listings and reviews. Snapshots: New York, 14–15 September 2026; Bangkok, 23–26 September 2026. Downloaded 29 October 2026 (New York) and 28 November 2026 (Bangkok).
 - **Outcome:** `number_of_reviews`. The cleaning notebooks check that the number of review records per listing equals this value for every listing.
 - **Sentiment:** each review is scored in its original language with `Horizon-Labs/multilingual-sentiment-small`. Scoring took about 28 hours on a CPU; the code saves checkpoints so an interrupted run can resume.
 - **Seed:** group seed `BU7154G05`, converted to a numeric seed in Part 1 (no sampling was needed, as both cities have fewer than 50,000 listings).
@@ -39,5 +39,5 @@ Run Part 1A, then 1B. Parts 2–5 each start from the combined file and can be r
 - **Part 1:** duplicate and ID checks, type conversion, amenity counts, outlier flags (kept, not deleted), multilingual sentiment, review features aggregated per listing and left-joined so zero-review listings are kept.
 - **Part 2:** descriptive statistics, zero-review and overdispersion analysis, Mann–Whitney U, Kruskal–Wallis, Spearman, chi-square, Holm correction, VIF.
 - **Part 3:** log-linear regression (OLS on log(1 + reviews), HC3 errors), city interaction tests, two-stage Hurdle model (logit + zero-truncated NB), out-of-sample comparison.
-- **Part 4:** Poisson and Negative Binomial (NB2) count models with host-clustered errors, dispersion tests and out-of-sample comparison on Part 3's test set.
+- **Part 4:** Poisson and Negative Binomial (NB2) count models per city with six predictors, dispersion tests and out-of-sample comparison on Part 3's test set. Standard errors are conventional; Part 5 reports host-clustered errors and adds host tenure, minimum nights and room type as controls.
 - **Part 5:** pooled and city-effect NB2 models, City × predictor interactions, city-specific effects and marginal effects, variable importance, comparison with Biswas et al. (2020) and Sengupta et al. (2021).
